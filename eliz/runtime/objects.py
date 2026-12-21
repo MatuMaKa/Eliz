@@ -1,4 +1,6 @@
 from typing import Any, Callable
+from eliz.runtime.types import is_type, get_type_name
+from eliz.errors.exceptions import ElizTypeError
 
 class ReturnSignal(Exception):
     def __init__(self, value: Any) -> None:
@@ -42,6 +44,15 @@ class ElizFunction:
         env = Environment(previous_env)
 
         for param, arg in zip(self.parameters, args):
+            if param.type_name is not None:
+                if not is_type(arg, param.type_name):
+                    actual_type = get_type_name(arg)
+
+                    raise ElizTypeError(
+                        f"Parameter '{param.name}' in function "
+                        f"'{self.name}' expects type {param.type_name}, "
+                        f"but received type {actual_type}."
+                    )
             env.define(param.name, arg)
 
         self.interpreter.environment = env

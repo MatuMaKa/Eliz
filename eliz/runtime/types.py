@@ -25,7 +25,19 @@ def get_type_name(value: Any) -> str:
 def is_type(value: Any, type_name: str) -> bool:
     expected_type = BUILTIN_TYPES.get(type_name)
 
+    if type_name == "Null":
+        return value is None
+
     if expected_type is None:
-        return type_name == "Null" and value is None
+        return False
+
+    if type_name == "Int":
+        return isinstance(value, int) and not isinstance(value, bool)
+
+    if type_name == "Float":
+        return isinstance(value, float) and not isinstance(value, bool)
+
+    if type_name == "Bool":
+        return isinstance(value, bool)
 
     return isinstance(value, expected_type)
