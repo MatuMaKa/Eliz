@@ -1,2 +1,4 @@
 idea.txt
 __pycache__/
+*.egg-info/
+*.py[cod]
